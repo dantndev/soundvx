@@ -1,0 +1,42 @@
+name: soundvx
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  path_provider: ^2.1.5
+  super_drag_and_drop: ^0.8.0
+  file_selector: ^1.1.0
+  uuid: ^4.5.1
+  # Audio logic
+  path: ^1.9.0
+
+  # For file drag/drop on desktop, super_drag_and_drop is good.
+  # We might need 'native_drag_n_drop' or similar if super doesn't work well, but super is robust.
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.13
+  isar_generator: ^3.1.0+1
+
+# Override analyzer to fix conflicts between isar_generator and recent flutter/dart SDKs
+dependency_overrides:
+  # analyzer: ^6.4.1
+  # Sometimes pinning isar generator or overrides helps.
+  # However, Isar 3.1.0+1 generator usually wants older analyzer.
+  # Let's try to verify if we need overrides after running pub get again with this file.
+  # If it fails, I will use Isar 4 alpha or explicit override.
+
+flutter:
+  uses-material-design: true
