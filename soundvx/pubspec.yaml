@@ -1,0 +1,45 @@
+name: soundvx
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  path_provider: ^2.1.5
+  super_drag_and_drop: ^0.9.1
+  super_native_extensions: ^0.9.1
+  file_selector: ^1.1.0
+  uuid: ^4.5.1
+  path: ^1.9.0
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.13
+  isar_generator: ^3.1.0+1
+
+dependency_overrides:
+  # Force latest git version of super_native_extensions to fix Windows build script (resolve_symlinks.ps1)
+  super_native_extensions:
+    git:
+      url: https://github.com/superlistapp/super_native_extensions.git
+      path: super_native_extensions
+
+  # We might need to override super_drag_and_drop to be compatible with the git version of extensions
+  super_drag_and_drop:
+    git:
+      url: https://github.com/superlistapp/super_native_extensions.git
+      path: super_drag_and_drop
+
+flutter:
+  uses-material-design: true
