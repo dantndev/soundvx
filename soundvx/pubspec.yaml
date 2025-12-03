@@ -1,0 +1,41 @@
+name: soundvx
+description: "A new Flutter project."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  isar: ^3.1.0+1
+  isar_flutter_libs: ^3.1.0+1
+  path_provider: ^2.1.5
+  super_drag_and_drop: ^0.9.1
+  super_native_extensions: ^0.9.1
+  file_selector: ^1.1.0
+  uuid: ^4.5.1
+  path: ^1.9.0
+  # UI helpers
+  intl: ^0.19.0 # For time formatting if needed
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.13
+  isar_generator: ^3.1.0+1
+
+dependency_overrides:
+  # Force analyzer version compatible with Flutter SDK, potentially overriding isar_generator's strict constraint
+  # or force isar_generator to use the newer analyzer.
+  # Isar 3 generator is old.
+  # Let's try forcing a newer analyzer first as that's what flutter_test usually wants.
+  # analyzer: ^6.0.0
+  # Actually, let's see what `pub get` says first with the new super_drag_and_drop which might also have constraints.
+
+flutter:
+  uses-material-design: true
